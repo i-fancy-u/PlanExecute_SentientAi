@@ -10,7 +10,7 @@ SentientGrid is an AI-powered diagnostic assistant that blends **real-time SCADA
 
 ```bash
 git clone https://github.com/meethjaswani/SentientGrid_AI
-cd SentientFinal
+cd SentientGrid_AI
 python3 -m venv venv
 source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
