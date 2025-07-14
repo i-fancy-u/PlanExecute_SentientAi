@@ -1,0 +1,15 @@
+{
+  "processing_date": "2025-07-14T17:20:20.506386",
+  "total_documents": 483,
+  "total_chunks": 967,
+  "chunk_size": 1000,
+  "chunk_overlap": 200,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "source_files": [
+    "kr quantec manual.pdf",
+    "kawasaki manual.pdf",
+    "mitsubishi manual.pdf",
+    "rockwell manual.pdf",
+    "estunmanual.pdf"
+  ]
+}
