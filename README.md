@@ -33,7 +33,7 @@ User Query
 ### 1. Clone and Set Up
 
 ```bash
-git clone https://github.com/meethjaswani/SentientGrid_AI
+git clone https://github.com/meethjaswani/PlanExecute_SentientAi.git
 cd SentientGrid_AI
 python3 -m venv venv
 source venv/bin/activate   
