@@ -27,6 +27,7 @@ User Query
 [Replanner Agent] → Modifies or finishes the plan
    ↓
 [Synthesizer Node] → Combines SCADA + Manual output into a clear summary
+```
 
 
 ### 1. Clone and Set Up
