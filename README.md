@@ -1,10 +1,33 @@
-# Project SentientGrid: An Al Assistant for Manufacturing Operations
 
-SentientGrid is an AI-powered diagnostic assistant that blends **real-time SCADA sensor data** with **PDF-based technical manuals** using large language models for smart routing and synthesis. Built for industrial engineers to troubleshoot equipment efficiently using natural language.
+# ⚙️ SentientGrid - Plan-and-Execute Agent (Phase 1)
+
+This is the Phase 1 implementation of the SentientGrid AI diagnostic system using a **Plan-and-Execute architecture** built with LangGraph and Groq-hosted LLaMA 3 models.
 
 ---
 
-## 🚀 Quick Start
+## 🧠 What It Does
+
+- Accepts a natural language diagnostic query (e.g., "Why is Filler_01 vibrating?")
+- Uses a **Planner Agent** to generate tool-specific steps (SCADA / MANUAL)
+- Executes steps **one at a time** using the appropriate tool
+- **Replans** based on intermediate results
+- Synthesizes a concise diagnostic summary at the end
+
+---
+
+## 🗺️ Architecture
+
+```text
+User Query
+   ↓
+[Planner Agent] → Plan = ["SCADA: check vibration", "MANUAL: search causes"]
+   ↓
+[Executor Agent] → Runs one step at a time
+   ↓
+[Replanner Agent] → Modifies or finishes the plan
+   ↓
+[Synthesizer Node] → Combines SCADA + Manual output into a clear summary
+
 
 ### 1. Clone and Set Up
 
@@ -12,7 +35,7 @@ SentientGrid is an AI-powered diagnostic assistant that blends **real-time SCADA
 git clone https://github.com/meethjaswani/SentientGrid_AI
 cd SentientGrid_AI
 python3 -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
+source venv/bin/activate   
 pip install -r requirements.txt
 ```
 
@@ -32,44 +55,12 @@ These are needed for:
 ### 3. Run the Agent
 
 ```bash
-python -m graph.main_orchestrator
+python -m graph.main_plan_execute
+```
+
 ```
 
 ---
-
-## 🗂️ Project Structure
-
-```
-SentientFinal/
-├── data/
-│   ├── pdf_manuals/         # Raw manuals (PDFs)
-│   └── vector_store/        # Generated embeddings
-├── graph/
-│   ├── main_orchestrator.py # Entry point
-│   ├── orchestrator_graph.py# LangGraph logic
-│   ├── shared_types.py      # Shared AgentState structure
-│   └── synthesizer_node.py  # Combines SCADA + manual output
-├── manual/
-│   ├── create_vector_store.py   # PDF to vector pipeline
-│   └── manual_search_tool.py   # Query vector DB
-├── scada/
-│   ├── generate_scada_db.py    # Simulated sensor database
-│   └── scada_query_tool.py     # SCADA query + LLM fallback
-├── .env
-├── README.md
-└── requirements.txt
-```
-
----
-
-## 💡 What It Can Do
-
-SentientGrid answers complex technical questions by routing queries through:
-
-- 🔧 **SCADA Tool** → for sensor values like pressure, temperature, RPM
-- 📘 **Manual Tool** → for safety steps, troubleshooting, procedures
-- 🧠 **LLM Synthesizer** → combines both if needed for a complete answer
-
 ### Examples
 
 #### 1. SCADA Only
@@ -91,64 +82,3 @@ SentientGrid answers complex technical questions by routing queries through:
 📘 Manual: Follow valve release procedure (Page 6)
 ```
 
----
-
-## 🧭 Flow Overview
-
-```
-User Query
-   ↓
-LLM Router → scada_only / manual_only / both
-   ↓
-[SCADA Tool] + [Manual Tool]
-   ↓
-Synthesizer Node
-   ↓
-✅ Final Answer
-```
-
----
-
-## 🔧 Dev Utilities
-
-### Regenerate SCADA DB
-
-```bash
-python -m scada.generate_scada_db
-```
-
-### Rebuild Vector Store
-
-```bash
-python -c "from manual.create_vector_store import VectorStoreManager; VectorStoreManager().run_full_pipeline()"
-```
-
----
-
-## 🛠️ Requirements
-
-- Python 3.11+
-- `.env` with `GROQ_API_KEY` and `GOOGLE_API_KEY`
-- Optional: place any PDFs in `data/pdf_manuals/` to enable manual lookup
-
----
-
-## 🐛 Troubleshooting
-
-| Problem                          | Reason                            | Fix                              |
-|----------------------------------|-----------------------------------|----------------------------------|
-| `No module named 'pandas'`       | Missing package                   | `pip install -r requirements.txt` |
-| `No PDF documents found`         | No manuals in `data/pdf_manuals/` | Add at least 1 PDF               |
-| `Expected dict, got ...`         | Router returning string, not dict | Use LangGraph-compliant routing  |
-| `GROQ_API_KEY not found`         | Missing `.env` or key             | Create `.env` with key           |
-
----
-
-## 🧪 Suggested Prompts to Try
-
-```text
-"What is the average load in May?"
-"How do I calibrate the sensor?"
-"Compressor pressure is fluctuating — what could be wrong?"
-"What's the safety procedure for high RPM shutdown?"
-```

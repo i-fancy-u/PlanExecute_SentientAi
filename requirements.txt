@@ -105,6 +105,7 @@ pycparser
 pydantic-settings
 pydantic
 pydantic_core
+pylance
 pypdf
 pyproject_hooks
 pyreadline3
